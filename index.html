@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Jan Lönnqvist — Head of Graphic Design — Mytheresa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --cream: #faf9f7;
+            --warm: #f5f3f0;
+            --gold: #9a7b4f;
+            --gold-light: rgba(154, 123, 79, 0.08);
+            --text: #1a1a1a;
+            --text-light: #666666;
+            --text-muted: #999999;
+            --border: #e5e5e5;
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--sans);
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--gold-light);
+            color: var(--text);
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* LOADER */
+        /* ═══════════════════════════════════════════════════════════ */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .loader.done {
+            animation: loaderOut 1s ease forwards;
+        }
+
+        @keyframes loaderOut {
+            0% { clip-path: inset(0 0 0 0); }
+            100% { clip-path: inset(0 0 100% 0); }
+        }
+
+        .loader-logo {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 12px;
+            color: var(--white);
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 0.2s forwards;
+        }
+
+        .loader-line {
+            width: 60px;
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+            margin-top: 32px;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeIn 0.5s ease 0.4s forwards;
+        }
+
+        .loader-line::after {
+            content: '';
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: var(--gold);
+            animation: loadLine 1.8s ease 0.6s forwards;
+        }
+
+        @keyframes loadLine {
+            to { width: 100%; }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* NAVIGATION */
+        /* ═══════════════════════════════════════════════════════════ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+        }
+
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .nav-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .nav-cta {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--white);
+            background: var(--black);
+            padding: 14px 28px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* HERO */
+        /* ═══════════════════════════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 160px 60px 120px;
+            background: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(154,123,79,0.03) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 2.8s forwards;
+        }
+
+        .hero-title {
+            font-family: var(--serif);
+            font-size: clamp(48px, 8vw, 88px);
+            font-weight: 300;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 1s ease 3s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--text-light);
+            max-width: 560px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 3.2s forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 64px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 3.4s forwards;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-family: var(--serif);
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* SECTION */
+        /* ═══════════════════════════════════════════════════════════ */
+        .section {
+            padding: 140px 60px;
+        }
+
+        .section-dark {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .section-warm {
+            background: var(--warm);
+        }
+
+        .section-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-eyebrow {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 300;
+            letter-spacing: -1px;
+        }
+
+        .section-dark .section-title {
+            color: var(--white);
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* EXPERIENCE */
+        /* ═══════════════════════════════════════════════════════════ */
+        .exp-grid {
+            display: grid;
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .exp-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 60px;
+            padding: 48px 0;
+            background: var(--white);
+            transition: all 0.4s ease;
+        }
+
+        .exp-item:hover {
+            background: var(--cream);
+        }
+
+        .exp-item:first-child {
+            padding-top: 0;
+        }
+
+        .exp-meta {
+            padding-top: 4px;
+        }
+
+        .exp-year {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .exp-location {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .exp-content h3 {
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .exp-content .company {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .exp-content p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.8;
+            max-width: 560px;
+        }
+
+        .exp-content .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .exp-content .tag {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            background: var(--cream);
+            color: var(--text-light);
+        }
+
+        .exp-item:hover .tag {
+            background: var(--white);
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* LEADERSHIP */
+        /* ═══════════════════════════════════════════════════════════ */
+        .lead-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .lead-card {
+            padding: 48px 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s ease;
+        }
+
+        .lead-card:hover {
+            background: rgba(255,255,255,0.03);
+            border-color: var(--gold);
+        }
+
+        .lead-num {
+            font-family: var(--serif);
+            font-size: 14px;
+            color: var(--gold);
+            margin-bottom: 24px;
+        }
+
+        .lead-title {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 16px;
+            color: var(--white);
+        }
+
+        .lead-desc {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* SKILLS */
+        /* ═══════════════════════════════════════════════════════════ */
+        .skills-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .skills-intro h3 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .skills-intro p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .skill-item {
+            padding: 24px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            border-color: var(--gold);
+        }
+
+        .skill-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .skill-detail {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* WHY */
+        /* ═══════════════════════════════════════════════════════════ */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .why-card {
+            padding: 48px 40px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+        }
+
+        .why-card:hover {
+            box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+            transform: translateY(-4px);
+        }
+
+        .why-num {
+            font-family: var(--serif);
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--border);
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+
+        .why-title {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .why-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* CTA */
+        /* ═══════════════════════════════════════════════════════════ */
+        .cta-section {
+            padding: 200px 60px;
+            text-align: center;
+            background: var(--black);
+            color: var(--white);
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .cta-eyebrow {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 32px;
+        }
+
+        .cta-title {
+            font-family: var(--serif);
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+        }
+
+        .cta-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .cta-subtitle {
+            font-size: 16px;
+            color: rgba(255,255,255,0.6);
+            max-width: 480px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--black);
+            background: var(--white);
+            padding: 20px 48px;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+        .cta-btn:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .cta-links {
+            margin-top: 64px;
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+        }
+
+        .cta-links a {
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .cta-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* FOOTER */
+        /* ═══════════════════════════════════════════════════════════ */
+        footer {
+            padding: 32px 60px;
+            background: var(--black);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer span {
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+        }
+
+        footer a {
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* REVEAL */
+        /* ═══════════════════════════════════════════════════════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* RESPONSIVE */
+        /* ═══════════════════════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .skills-layout { grid-template-columns: 1fr; }
+            .lead-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 24px; height: 64px; }
+            .nav-title { display: none; }
+            .hero, .section, .cta-section { padding-left: 24px; padding-right: 24px; }
+            .hero { padding-top: 120px; }
+            .hero-stats { flex-direction: column; gap: 32px; }
+            .exp-item { grid-template-columns: 1fr; gap: 20px; }
+            .why-grid { grid-template-columns: 1fr; }
+            .skills-list { grid-template-columns: 1fr; }
+            .cta-links { flex-direction: column; gap: 16px; }
+            footer { flex-direction: column; gap: 16px; text-align: center; }
+            .footer-links { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+    <div class="loader-logo">Mytheresa</div>
+    <div class="loader-line"></div>
+</div>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-logo">Mytheresa</div>
+    <div class="nav-title">Head of Graphic Design Application</div>
+    <a href="mailto:jan.lonnqvist@windowslive.com" class="nav-cta">Contact</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-eyebrow">Head of Graphic Design WW</div>
+        <h1 class="hero-title">Leading Design with<br><em>Refined Vision</em></h1>
+        <p class="hero-subtitle">12+ years crafting visual excellence for global brands. From team leadership to multi-market campaigns — ready to elevate Mytheresa's creative expression.</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value">12+</div>
+                <div class="hero-stat-label">Years Experience</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">40+</div>
+                <div class="hero-stat-label">Countries</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">3</div>
+                <div class="hero-stat-label">Teams Led</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience -->
+<section class="section" id="experience">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-eyebrow">Experience</div>
+            <h2 class="section-title">Career Journey</h2>
+        </div>
+        <div class="exp-grid">
+            <div class="exp-item reveal">
+                <div class="exp-meta">
+                    <div class="exp-year">2024 — Present</div>
+                    <div class="exp-location">Amsterdam</div>
+                </div>
+                <div class="exp-content">
+                    <h3>Group Graphic Designer</h3>
+                    <div class="company">GLS Group</div>
+                    <p>Creating campaigns and visuals across 40+ countries. Leading design quality control, reviewing and approving work from agencies and teams across Europe. Ensuring brand consistency at scale.</p>
+                    <div class="tags">
+                        <span class="tag">Design Leadership</span>
+                        <span class="tag">Multi-Market QC</span>
+                        <span class="tag">Brand Governance</span>
+                    </div>
+                </div>
+            </div>
+            <div class="exp-item reveal">
+                <div class="exp-meta">
+                    <div class="exp-year">2022 — 2024</div>
+                    <div class="exp-location">Amsterdam</div>
+                </div>
+                <div class="exp-content">
+                    <h3>Visual Specialist</h3>
+                    <div class="company">Rituals Cosmetics</div>
+                    <p>Led seasonal campaigns across digital, packaging, and retail for luxury cosmetics brand. Hammam campaign achieved highest sales in product history. Art direction spanning 40+ global markets.</p>
+                    <div class="tags">
+                        <span class="tag">Luxury Brand</span>
+                        <span class="tag">Campaigns</span>
+                        <span class="tag">Packaging</span>
+                        <span class="tag">Print Production</span>
+                    </div>
+                </div>
+            </div>
+            <div class="exp-item reveal">
+                <div class="exp-meta">
+                    <div class="exp-year">2022</div>
+                    <div class="exp-location">Amsterdam</div>
+                </div>
+                <div class="exp-content">
+                    <h3>Creative / DTP Lead</h3>
+                    <div class="company">HelloFresh</div>
+                    <p>Led a team of three responsible for print across BENELUX and France. High-volume production management, cross-functional collaboration, and quality assurance.</p>
+                    <div class="tags">
+                        <span class="tag">Team Leadership</span>
+                        <span class="tag">Print Production</span>
+                        <span class="tag">Multi-Market</span>
+                    </div>
+                </div>
+            </div>
+            <div class="exp-item reveal">
+                <div class="exp-meta">
+                    <div class="exp-year">2019 — 2020</div>
+                    <div class="exp-location">Helsinki</div>
+                </div>
+                <div class="exp-content">
+                    <h3>Art Director</h3>
+                    <div class="company">IKEA / Valve Corporation</div>
+                    <p>Art direction for world-renowned retail brand. Led and photographed sustainability campaign "Luonnollisesti arvokasta" (Naturally Valuable). Creative campaigns across Nordic markets.</p>
+                    <div class="tags">
+                        <span class="tag">Art Direction</span>
+                        <span class="tag">Photography</span>
+                        <span class="tag">Retail</span>
+                    </div>
+                </div>
+            </div>
+            <div class="exp-item reveal">
+                <div class="exp-meta">
+                    <div class="exp-year">2013 — 2019</div>
+                    <div class="exp-location">Helsinki</div>
+                </div>
+                <div class="exp-content">
+                    <h3>Graphic Designer</h3>
+                    <div class="company">Planex / Pixmill / Cocomms / Multiprint</div>
+                    <p>Agency work across print, digital, and brand design. Prepress, offset printing, colour management, and production pipelines. The physical precision that underpins everything.</p>
+                    <div class="tags">
+                        <span class="tag">Agency</span>
+                        <span class="tag">Print Production</span>
+                        <span class="tag">Prepress</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Leadership -->
+<section class="section section-dark" id="leadership">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-eyebrow">Leadership</div>
+            <h2 class="section-title">How I Lead</h2>
+        </div>
+        <div class="lead-grid">
+            <div class="lead-card reveal">
+                <div class="lead-num">01</div>
+                <h3 class="lead-title">Team Development</h3>
+                <p class="lead-desc">Fostering excellence through mentorship, clear feedback, and creating space for creative growth. Building teams that deliver consistently.</p>
+            </div>
+            <div class="lead-card reveal">
+                <div class="lead-num">02</div>
+                <h3 class="lead-title">Quality Governance</h3>
+                <p class="lead-desc">Reviewing and approving work from agencies and teams across markets. Maintaining visual standards while meeting operational demands.</p>
+            </div>
+            <div class="lead-card reveal">
+                <div class="lead-num">03</div>
+                <h3 class="lead-title">Strategic Vision</h3>
+                <p class="lead-desc">Balancing creative ambition with business objectives. Translating brand strategy into visual systems that scale across channels.</p>
+            </div>
+            <div class="lead-card reveal">
+                <div class="lead-num">04</div>
+                <h3 class="lead-title">Cross-Functional</h3>
+                <p class="lead-desc">Partnering with marketing, creative, and customer experience teams. Clear communication, structured feedback, collaborative direction.</p>
+            </div>
+            <div class="lead-card reveal">
+                <div class="lead-num">05</div>
+                <h3 class="lead-title">Project Mastery</h3>
+                <p class="lead-desc">Shepherding projects from concept through execution with precision. Managing concurrent workstreams while maintaining quality.</p>
+            </div>
+            <div class="lead-card reveal">
+                <div class="lead-num">06</div>
+                <h3 class="lead-title">Innovation Ready</h3>
+                <p class="lead-desc">Integrating AI tools into creative workflows. Training teams on new technologies while preserving craft and attention to detail.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills -->
+<section class="section section-warm" id="skills">
+    <div class="section-container">
+        <div class="skills-layout">
+            <div class="skills-intro reveal">
+                <div class="section-eyebrow">Toolkit</div>
+                <h3>Technical Expertise</h3>
+                <p>Advanced proficiency across industry-standard tools, with deep expertise in print production — from prepress to final delivery.</p>
+            </div>
+            <div class="skills-list">
+                <div class="skill-item reveal">
+                    <div class="skill-name">Adobe Creative Suite</div>
+                    <div class="skill-detail">Photoshop, Illustrator, InDesign, After Effects</div>
+                </div>
+                <div class="skill-item reveal">
+                    <div class="skill-name">Figma</div>
+                    <div class="skill-detail">Design systems, prototyping, collaboration</div>
+                </div>
+                <div class="skill-item reveal">
+                    <div class="skill-name">Print Production</div>
+                    <div class="skill-detail">Prepress, offset, colour management, QC</div>
+                </div>
+                <div class="skill-item reveal">
+                    <div class="skill-name">Keynote</div>
+                    <div class="skill-detail">Presentations, pitch decks, brand decks</div>
+                </div>
+                <div class="skill-item reveal">
+                    <div class="skill-name">Motion Design</div>
+                    <div class="skill-detail">After Effects, Premiere Pro</div>
+                </div>
+                <div class="skill-item reveal">
+                    <div class="skill-name">AI Tools</div>
+                    <div class="skill-detail">Midjourney, ChatGPT, AI workflows</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Mytheresa -->
+<section class="section" id="why">
+    <div class="section-container">
+        <div class="section-header reveal">
+            <div class="section-eyebrow">Alignment</div>
+            <h2 class="section-title">Why Mytheresa</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal">
+                <div class="why-num">01</div>
+                <h3 class="why-title">Luxury Experience</h3>
+                <p class="why-desc">Years at Rituals Cosmetics immersed in the standards and precision that luxury brands demand. Understanding the elevated attention to detail required.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-num">02</div>
+                <h3 class="why-title">Fashion Sensibility</h3>
+                <p class="why-desc">Lookbook design for Filling Pieces. Deep appreciation for fashion aesthetics and the visual language of premium brands.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-num">03</div>
+                <h3 class="why-title">Print Expertise</h3>
+                <p class="why-desc">Six years in print production foundations. Prepress, offset printing, colour management — the technical craft that ensures flawless execution.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-num">04</div>
+                <h3 class="why-title">Global Scale</h3>
+                <p class="why-desc">Currently managing design across 40+ countries at GLS. Understanding the complexity of maintaining brand consistency across markets.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-num">05</div>
+                <h3 class="why-title">Team Leadership</h3>
+                <p class="why-desc">Proven track record leading teams and managing creative output. Fostering excellence while maintaining operational efficiency.</p>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-num">06</div>
+                <h3 class="why-title">Munich Ready</h3>
+                <p class="why-desc">Based in Amsterdam, ready to relocate. International perspective, European lifestyle, immediate availability.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="section-container">
+        <div class="cta-eyebrow reveal">Let's Connect</div>
+        <h2 class="cta-title reveal">Ready to Lead<br><em>Excellence</em></h2>
+        <p class="cta-subtitle reveal">Prepared to bring 12+ years of design leadership, luxury brand experience, and global perspective to Mytheresa.</p>
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="cta-btn reveal">Get in Touch</a>
+        <div class="cta-links reveal">
+            <a href="mailto:jan.lonnqvist@windowslive.com">jan.lonnqvist@windowslive.com</a>
+            <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank">Portfolio</a>
+            <a href="https://linkedin.com/in/janlonnqvist" target="_blank">LinkedIn</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <span>© 2026 Jan Lönnqvist — Made for Mytheresa</span>
+    <div class="footer-links">
+        <a href="mailto:jan.lonnqvist@windowslive.com">Email</a>
+        <a href="https://linkedin.com/in/janlonnqvist" target="_blank">LinkedIn</a>
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank">Portfolio</a>
+    </div>
+</footer>
+
+<script>
+// Protection
+(function(){
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) ||
+            (e.ctrlKey && e.key.toUpperCase() === 'U') ||
+            (e.metaKey && e.altKey && ['I','J','U'].includes(e.key.toUpperCase()))) {
+            e.preventDefault();
+        }
+    });
+})();
+
+// Loader
+const loader = document.getElementById('loader');
+setTimeout(() => loader.classList.add('done'), 2600);
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.classList.add('visible');
+            }, i * 80);
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+reveals.forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
